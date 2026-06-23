@@ -1,0 +1,52 @@
+<style>
+    h1{
+        color: black;
+        font-family: sans-serif;
+    }
+</style>
+
+<h1>My To-Do List</h1>
+<input type="text" id="taskInput" placeholder="Enter a task">
+<button onclick="addTask()">Add Task</button>
+
+<ul id="taskList"></ul>
+
+<script>
+
+// / Array to store tasks
+let tasks = [
+    // "Study for math test",
+    // "Do homework",
+    // "Read a book",
+    // "Go to the gym",
+    // "Buy groceries"
+];
+
+// Display tasks on page
+function displayTasks() {
+    let taskList = document.getElementById("taskList");
+
+    taskList.innerHTML = "";
+
+    for (let i = 0; i < tasks.length; i++) {
+        let li = document.createElement("li");
+        li.textContent = tasks[i];
+        taskList.appendChild(li);
+    }
+}
+
+// Add new task
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let task = input.value.trim();
+
+    if (task !== "") {
+        tasks.push(task);
+        displayTasks();
+        input.value = "";
+    }
+}
+
+// Show default tasks when page loads
+displayTasks();
+</script>
